@@ -134,7 +134,8 @@ RUN YQ_VER=$(curl -Ls https://api.github.com/repos/mikefarah/yq/releases/latest 
         chmod +x /usr/local/bin/yq && yq --version
 
 # usql, the universal CLI tool for databases (https://github.com/xo/usql)
-RUN USQL_VER=$(curl -Ls https://api.github.com/repos/xo/usql/releases/latest | grep 'tag_name' | cut -d'v' -f2,2 | cut -d'"' -f1,1) && \
+# v0.22.1 requires GLIBC_2.43, newer than Debian trixie provides.
+RUN USQL_VER=0.21.6 && \
         architecture=$(uname -m|sed 's/x86_/amd/'|sed 's/aarch/arm/') && \
         echo "USQL_VER=${USQL_VER} - architecture=${architecture}" && \
         curl -Ls \
